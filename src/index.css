@@ -1,0 +1,259 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ARIEVEGOLD CONCEPT — DESIGN TOKENS & MOTION SYSTEM
+   Palette: Savannah Olive & Warm Travertine
+   Motion Curve: cubic-bezier(0.22, 1, 0.36, 1)
+   ========================================================================== */
+
+:root {
+  --color-olive: #365314;
+  --color-olive-hover: #2c4410;
+  --color-travertine: #f5f3ee;
+  --color-sienna: #9a3412;
+  --color-sienna-hover: #7c2d12;
+  --color-ink: #1c1917;
+  --color-taupe: #57534e;
+  --color-stone: #e7e2d8;
+  --color-whatsapp: #25d366;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-micro: 200ms;
+  --duration-reveal: 750ms;
+}
+
+@layer base {
+  html {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--color-travertine);
+    color: var(--color-ink);
+    scroll-padding-top: 5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+    text-wrap: balance;
+  }
+
+  /* Custom brand focus rings (WCAG AA visible focus) */
+  :focus-visible {
+    outline: 2px solid var(--color-sienna);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   EDITORIAL MOTION & ANIMATIONS (Compositor-only: transform & opacity)
+   ========================================================================== */
+
+.ease-editorial {
+  transition-timing-function: var(--ease-editorial);
+}
+
+/* Animated left-to-right link underline */
+.editorial-link {
+  position: relative;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--ease-editorial);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Hero line-by-line masked reveal */
+@keyframes heroLineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeRise {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroImageSettle {
+  0% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes navFadeDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-line {
+  animation: heroLineReveal 800ms var(--ease-editorial) both;
+}
+
+.animate-fade-rise {
+  animation: fadeRise 750ms var(--ease-editorial) both;
+}
+
+.animate-hero-image {
+  animation: heroImageSettle 900ms var(--ease-editorial) both;
+}
+
+.animate-nav-down {
+  animation: navFadeDown 600ms var(--ease-editorial) both;
+}
+
+/* Scroll reveal utility classes */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--duration-reveal) var(--ease-editorial),
+    transform var(--duration-reveal) var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Inline validation shake (transform-only) */
+@keyframes formShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-shake {
+  animation: formShake 360ms var(--ease-editorial);
+}
+
+/* SVG checkmark draw for form submission */
+@keyframes drawCheckmark {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-checkmark {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: drawCheckmark 600ms var(--ease-editorial) 120ms forwards;
+}
+
+/* WhatsApp FAB gentle float & periodic soft pulse ring */
+@keyframes whatsappFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes whatsappPulseRing {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  70%, 100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.animate-whatsapp-float {
+  animation: whatsappFloat 4.2s var(--ease-editorial) infinite;
+}
+
+.animate-whatsapp-ring {
+  animation: whatsappPulseRing 3.6s var(--ease-editorial) infinite;
+}
+
+/* Horizontal property rail clean scrollbar hiding */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-line,
+  .animate-fade-rise,
+  .animate-hero-image,
+  .animate-nav-down,
+  .animate-whatsapp-float,
+  .animate-whatsapp-ring,
+  .animate-shake {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  .editorial-link::after {
+    transition: none;
+  }
+}
